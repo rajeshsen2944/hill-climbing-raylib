@@ -11,6 +11,8 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "raylib": "^0.14.0"
+    "alea": "^1.0.1",
+    "raylib": "^0.14.0",
+    "simplex-noise": "^4.0.3"
   }
 }
