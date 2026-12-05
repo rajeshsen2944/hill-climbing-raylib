@@ -55,34 +55,9 @@ const getTerrainNormal = function (points, worldX) {
   return null;
 };
 
-const books = [
-  { title: "The Missing Map", genre: "mystery", pages: 140 },
-  { title: "The River Trail", genre: "adventure", pages: 220 },
-  { title: "The Locked Room", genre: "mystery", pages: 180 },
-];
-
-const groupBy = (obj, fn) => {
-  return obj.reduce((ac, cc) => {
-    const gen = fn(cc);
-    if (ac[gen] === undefined) {
-      ac[gen] = [];
-    }
-    return { ...ac, [gen]: [...ac[gen], cc] };
-  }, {});
-};
-
-const getLengthGroup = (book) => {
-  if (book.pages < 180) {
-    return "short";
-  }
-
-  return "long";
-};
-const getGenre = (book) => book.genre;
-const booksByGenre = groupBy(books, getLengthGroup);
-console.log(booksByGenre);
 
 module.exports = {
   generateSamples,
   getTerrainHeight,
+  getTerrainNormal
 };

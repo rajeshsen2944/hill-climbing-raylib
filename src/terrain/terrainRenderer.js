@@ -30,10 +30,10 @@ const drawFilledTerrain = function (rl, points, screen) {
       x: next.x,
       y: screen.height,
     };
-    console.log(groundRight,groundLeft);
+
     
-    r.DrawTriangle(current, groundLeft, groundRight, r.GREEN);
-    r.DrawTriangle(current,  groundRight,next, r.GREEN);
+    r.DrawTriangle(current, groundLeft, groundRight, r.BROWN);
+    r.DrawTriangle(current,  groundRight,next, r.BROWN);
 
   }
 };
