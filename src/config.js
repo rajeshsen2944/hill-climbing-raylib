@@ -9,11 +9,16 @@ const config = () => {
   };
   const physics = {
     gravity: 600,
+    acceleration: 200,
+  }
 
+  const car = {
+    maxSpeed: 300,
   }
   return {
     setup,
-    physics
+    physics,
+    car
   };
 };
 
