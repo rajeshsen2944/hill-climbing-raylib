@@ -10,6 +10,7 @@ const {
   resolveWheelCollision,
 } = require("./src/physics/collision");
 const { createWheel } = require("./src/car/wheel");
+const { applyGravity, updatePosition } = require("./src/physics/physics");
 
 const initScreen = (setup) => {
   const { screen, fps, title, log } = setup;
@@ -20,27 +21,30 @@ const initScreen = (setup) => {
 };
 
 const setup = () => {
-  const { setup } = config();
+  const { setup, physics } = config();
   initScreen(setup);
   const samples = generateSamples();
   const points = convertToScreenPoints(samples, setup.screen);
-  const wheel = createWheel(100, 400, 30);
+  const wheel = createWheel(100, 100, 30);
 
   return {
     setup,
     points,
     wheel,
+    physics,
   };
 };
 
 const update = (world) => {
-  const { wheel, points } = world;
-  wheel.isGrounded = checkWheelCollision(wheel, points);
-  if (wheel.isGrounded) {
-    resolveWheelCollision(wheel, points);
-  }
+  const dt = r.GetFrameTime();
+  const { wheel, points, physics } = world;
 
-  
+  applyGravity(wheel, physics.gravity, dt);
+  updatePosition(wheel, dt);
+
+  wheel.isGrounded = checkWheelCollision(wheel, points);
+
+  resolveWheelCollision(wheel, points);
 };
 
 const draw = (world) => {

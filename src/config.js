@@ -7,9 +7,13 @@ const config = () => {
     fps: 60,
     title: "HILL CLIMBING GAME",
   };
+  const physics = {
+    gravity: 600,
 
+  }
   return {
     setup,
+    physics
   };
 };
 
